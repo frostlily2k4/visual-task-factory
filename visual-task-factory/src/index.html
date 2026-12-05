@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual Task Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: left-aligned white headline over a dark void, glass panels below. Single dark theme by choice. */
+  --void:#04051c;--ink:#f5f7ff;--mute:#a9b0d6;--line:rgba(255,255,255,.14);--glass:rgba(9,11,44,.62);
+  --cyan:#22d3ee;--magenta:#e879f9;--violet:#a78bfa;--ok:#34d399;--bad:#fb7185;
+  --display:'Outfit',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--void);color:var(--ink);font:400 15px/1.55 var(--body)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:44px 20px 90px}
+h1{font:700 clamp(36px,6vw,60px)/1.02 var(--display);margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}
+.sub{max-width:560px;color:var(--mute);font-size:17px;margin:0 0 28px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--mute);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:9px 18px;border-radius:999px;cursor:pointer;backdrop-filter:blur(10px)}
+.tab[aria-selected=true]{color:#04051c;background:var(--cyan);border-color:var(--cyan)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.panel[hidden]{display:none}
+h2{font:600 20px var(--display);margin:0 0 6px}
+.note{color:var(--mute);margin:0 0 18px;max-width:720px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+.field input[type=number],.field input[type=text],.field select,textarea{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;font:500 14px var(--body);width:110px}
+textarea{width:100%;min-height:90px;font:12px ui-monospace,monospace}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;font-weight:600;color:var(--mute)}
+.chip input:checked+span{background:rgba(34,211,238,.16);border-color:var(--cyan);color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--magenta);outline-offset:2px}
+button.btn{font:600 14px var(--body);border-radius:10px;padding:10px 18px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer}
+button.btn:hover:not(:disabled){background:rgba(255,255,255,.13)}
+button.btn:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:linear-gradient(90deg,var(--cyan),#818cf8);color:#04051c;border:0}
+button.primary:hover:not(:disabled){filter:brightness(1.1);background:linear-gradient(90deg,var(--cyan),#818cf8)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+.how div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mute);background:rgba(255,255,255,.03)}
+.how b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.04)}
+.stat b{font:600 22px var(--display);display:block;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mute);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04)}
+.card img{width:100%;display:block;background:#fff;aspect-ratio:14/9;object-fit:cover}
+.card figcaption{padding:10px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700}
+.pill.ok{background:rgba(52,211,153,.16);color:var(--ok)}
+.pill.bad{background:rgba(251,113,133,.16);color:var(--bad)}
+.pill.k{background:rgba(167,139,250,.18);color:#d4c8ff}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:12px}
+td small{color:var(--mute);margin-left:6px}
+td.bar{background:linear-gradient(90deg,rgba(34,211,238,.28) var(--p),transparent var(--p))}
+td.zero{color:var(--bad)}
+.scroll{overflow-x:auto}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:16px}
+.model{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.04);cursor:pointer}
+.model input{margin-top:4px;accent-color:var(--cyan)}
+.model b{display:block;font-size:14px}
+.model small{color:var(--mute)}
+progress{width:100%;height:8px;accent-color:var(--cyan);margin:8px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;background:rgba(255,255,255,.03)}
+summary{cursor:pointer;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}
+.big{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.05)}
+.big .v{font:700 40px/1 var(--display);margin:6px 0 4px;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{color:var(--mute)}
+.insights{margin:0 0 22px;padding-left:20px;color:var(--ink)}
+.insights li{margin-bottom:6px}
+.inspect img{width:120px;border-radius:6px;background:#fff;display:block}
+.ans{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:8px;font-size:12.5px}
+.ans.ok{background:rgba(52,211,153,.16);color:var(--ok)}
+.ans.bad{background:rgba(251,113,133,.16);color:var(--bad)}
+.human{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:16px;margin-top:12px;align-items:start}
+.human img{width:100%;border-radius:8px;background:#fff}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101340;border:1px solid var(--line);padding:10px 18px;border-radius:12px;z-index:5;font-size:14px;max-width:90vw}
+.toast[hidden]{display:none}
+@media(max-width:720px){.how{grid-template-columns:1fr}.human{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <h1>Visual Task Factory</h1>
+  <p class="sub">Generate image questions with answers you can prove, then see exactly where vision models get them wrong.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-gen" aria-selected="true" data-tab="gen">1 · Generate</button>
+    <button class="tab" role="tab" id="t-eval" aria-selected="false" data-tab="eval">2 · Evaluate</button>
+    <button class="tab" role="tab" id="t-res" aria-selected="false" data-tab="res">3 · Results</button>
+  </div>
+
+  <section class="panel" id="p-gen" aria-labelledby="t-gen">
+    <h2>Build a dataset</h2>
+    <p class="note">Each image is drawn from a spec, so the right answer is known. A second program then looks only at the pixels and works the answer out again. Tasks where the two disagree are thrown away.</p>
+    <div class="how">
+      <div><b>1 · Draw</b>Charts and shape scenes with random values, colors, themes and noise.</div>
+      <div><b>2 · Re-derive</b>A pixel reader measures bars, slices, markers and shapes without seeing the spec.</div>
+      <div><b>3 · Keep</b>Only tasks where both answers match enter the dataset.</div>
+    </div>
+    <div class="row">
+      <div class="field">Task families
+        <div class="chips" id="fams">
+          <label class="chip"><input type="checkbox" value="bar" checked><span>Bar charts</span></label>
+          <label class="chip"><input type="checkbox" value="pie" checked><span>Pie charts</span></label>
+          <label class="chip"><input type="checkbox" value="line" checked><span>Line charts</span></label>
+          <label class="chip"><input type="checkbox" value="count" checked><span>Counting</span></label>
+          <label class="chip"><input type="checkbox" value="spatial" checked><span>Spatial</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="diff">Difficulty</label>
+        <select id="diff"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="mixed" selected>Mixed</option></select></div>
+      <div class="field"><label for="count">Tasks</label><input id="count" type="number" min="5" max="200" value="30"></div>
+      <div class="field"><label for="seed">Seed</label><input id="seed" type="number" value="2025"></div>
+      <button class="btn primary" id="go">Generate dataset</button>
+      <button class="btn" id="val">Run validation suite</button>
+      <button class="btn" id="exp-ds" disabled>Export dataset</button>
+    </div>
+    <progress id="gprog" value="0" max="1" hidden></progress>
+    <div id="vout"></div>
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="gallery"></div>
+  </section>
+
+  <section class="panel" id="p-eval" aria-labelledby="t-eval" hidden>
+    <h2>Test models</h2>
+    <p class="note" id="eval-note">Generate a dataset first. Then pick who answers: Claude at different speed tiers, a random guesser, yourself, or answers pasted in from any other model.</p>
+    <div class="models" id="models"></div>
+    <div class="row">
+      <button class="btn primary" id="run" disabled>Run evaluation</button>
+      <button class="btn" id="stop" disabled>Stop</button>
+    </div>
+    <progress id="eprog" value="0" max="1" hidden></progress>
+    <div id="estatus" class="note"></div>
+    <details id="hum"><summary>Answer some tasks yourself</summary>
+      <p class="note" style="margin-top:10px">A human baseline. Answers count toward a model called "You".</p>
+      <button class="btn" id="hstart">Start (first 20 tasks)</button>
+      <div id="hbox"></div>
+    </details>
+    <details><summary>Score answers from another model</summary>
+      <p class="note" style="margin-top:10px">Export the dataset, run it through any model, and paste back JSON like <code>{"T001":"B","T002":"4"}</code>.</p>
+      <div class="row"><div class="field"><label for="iname">Model name</label><input id="iname" type="text" value="External model" style="width:200px"></div></div>
+      <textarea id="itext" aria-label="Answers JSON" placeholder='{"T001":"B","T002":"4"}'></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="iscore">Score answers</button></div>
+    </details>
+  </section>
+
+  <section class="panel" id="p-res" aria-labelledby="t-res" hidden>
+    <h2>Where models succeed and struggle</h2>
+    <div id="res-empty" class="note">No results yet. Run an evaluation first.</div>
+    <div id="res-body" hidden>
+      <div class="cards" id="rcards"></div>
+      <ul class="insights" id="insights"></ul>
+      <h2>Accuracy by task type</h2>
+      <div class="scroll"><table id="ktable"></table></div>
+      <h2 style="margin-top:22px">Accuracy by difficulty</h2>
+      <div class="scroll"><table id="dtable"></table></div>
+      <div class="row" style="margin-top:22px;align-items:center">
+        <h2 style="margin:0">Task by task</h2>
+        <label class="chip"><input type="checkbox" id="errs"><span>Errors only</span></label>
+        <button class="btn" id="exp-res">Export results (CSV)</button>
+      </div>
+      <div class="scroll inspect"><table id="itable"></table></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------- Background: slow looping glass ribbons, neon fibers, bokeh ---------- */
+(function(){
+  const cv=document.getElementById('bg'),c=cv.getContext('2d');
+  let W=0,H=0;const TAU=Math.PI*2,LOOP=48;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);c.setTransform(d,0,0,d,0,0);if(still)draw(1)}
+  const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+  function mid(b,x,u){const nx=x/W,base=b?0.8:0.22,cv2=ss(.55,1,nx)*.62;
+    const y0=(base*(1-cv2)+0.46*cv2)*H;
+    return y0+Math.sin(nx*TAU*1.15+u+b*1.7)*H*.07*(.6+nx*.8)+Math.sin(nx*TAU*2.3-u*2)*H*.02}
+  const bok=Array.from({length:38},(_,i)=>({x:Math.abs(Math.sin(i*12.9898)*43758.5453)%1,y:Math.abs(Math.sin(i*78.233)*12345.6789)%1,r:3+(i*7%12),k:1+(i%3),p:i*1.7,h:i%3}));
+  const BC=['34,211,238','232,121,249','167,139,250'];
+  function draw(tm){
+    const u=((tm%LOOP)/LOOP)*TAU;
+    const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#03041a');g.addColorStop(.6,'#060733');g.addColorStop(1,'#0a0b45');
+    c.globalCompositeOperation='source-over';c.fillStyle=g;c.fillRect(0,0,W,H);
+    c.globalCompositeOperation='lighter';
+    const step=Math.max(5,W/220);
+    const gr=c.createLinearGradient(0,0,W,0);
+    gr.addColorStop(0,'rgba(167,139,250,1)');gr.addColorStop(.35,'rgba(34,211,238,1)');gr.addColorStop(.7,'rgba(232,121,249,1)');gr.addColorStop(1,'rgba(34,211,238,1)');
+    for(let i=0;i<16;i++){
+      const b=i%2,k=i>>1,off=(k-3.5)*H*.022,ph=k*.45;
+      const top=[],bot=[];
+      for(let x=-20;x<=W+20;x+=step){const nx=x/W;
+        const y=mid(b,x,u)+off*(.7+.5*Math.sin(nx*TAU*1.5-u*2+ph))+Math.sin(nx*TAU*3+u*3+ph*2)*H*.012;
+        const hw=H*.012+H*.035*(.5+.5*Math.sin(nx*TAU*1.8-u+ph*1.3));
+        top.push([x,y-hw]);bot.push([x,y+hw])}
+      c.beginPath();top.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));
+      for(let j=bot.length-1;j>=0;j--)c.lineTo(bot[j][0],bot[j][1]);c.closePath();
+      c.globalAlpha=.075;c.fillStyle=gr;c.fill();
+      c.globalAlpha=.2;c.strokeStyle='rgb(190,205,255)';c.lineWidth=1;
+      c.beginPath();top.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+      c.beginPath();bot.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+    }
+    const fibers=[[0,'34,211,238',-.014],[0,'232,121,249',.004],[0,'167,139,250',.02],[1,'232,121,249',-.016],[1,'34,211,238',.004],[1,'167,139,250',.02],[0,'34,211,238',.034],[1,'232,121,249',.036]];
+    fibers.forEach((f,j)=>{
+      const pts=[];
+      for(let x=-20;x<=W+20;x+=step){const nx=x/W;pts.push([x,mid(f[0],x,u)+f[2]*H+Math.sin(nx*TAU*3+u*3+j)*H*.01])}
+      [[14,.05],[7,.1],[3,.85]].forEach(s=>{c.globalAlpha=s[1];c.strokeStyle='rgb('+f[1]+')';c.lineWidth=s[0];c.lineJoin='round';
+        c.beginPath();pts.forEach((p,n)=>n?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()});
+      c.globalAlpha=.7;c.strokeStyle='rgb(235,250,255)';c.lineWidth=1;
+      c.beginPath();pts.forEach((p,n)=>n?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+    });
+    bok.forEach(o=>{const x=o.x*W+Math.sin(u*o.k+o.p)*28,y=o.y*H+Math.cos(u*o.k+o.p)*22;
+      const rg=c.createRadialGradient(x,y,0,x,y,o.r*1.6);
+      rg.addColorStop(0,'rgba('+BC[o.h]+',.35)');rg.addColorStop(1,'rgba('+BC[o.h]+',0)');
+      c.globalAlpha=1;c.fillStyle=rg;c.beginPath();c.arc(x,y,o.r*1.6,0,TAU);c.fill()});
+    c.globalAlpha=1;c.globalCompositeOperation='source-over';
+    const v=c.createRadialGradient(W*.3,H*.5,0,W*.3,H*.5,Math.max(W,H)*.5);
+    v.addColorStop(0,'rgba(3,4,26,.62)');v.addColorStop(1,'rgba(3,4,26,0)');c.fillStyle=v;c.fillRect(0,0,W,H);
+  }
+  addEventListener('resize',size);size();
+  if(!still){const t0=performance.now();(function f(n){draw((n-t0)/1000);requestAnimationFrame(f)})(t0)}
+})();
+</script>
+
+<script>
+/* ---------- Core: seeded generator, renderer, pixel verifier ---------- */
+const W=560,H=360,AX=60,RIGHT=W-28,TOPY=56,BASE=H-56,PLOTH=BASE-TOPY;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const shuffle=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PAL=[['Red',220,38,38],['Blue',37,99,235],['Green',22,163,74],['Orange',249,115,22],['Purple',147,51,234],['Teal',13,148,136],['Yellow',234,179,8],['Pink',236,72,153]];
+const css=i=>`rgb(${PAL[i][1]},${PAL[i][2]},${PAL[i][3]})`;
+function nearest(r,g,b){let bi=-1,bd=1e9;for(let i=0;i<8;i++){const p=PAL[i],d=(r-p[1])**2+(g-p[2])**2+(b-p[3])**2;if(d<bd){bd=d;bi=i}}return[bi,Math.sqrt(bd)]}
+const lum=(r,g,b)=>.299*r+.587*g+.114*b;
+const THEMES=[{bg:'#ffffff',ink:'#111827',text:'#374151',grid:'#e5e7eb',L:255},{bg:'#f7f3ea',ink:'#1f2937',text:'#4b5563',grid:'#e2dccd',L:244},{bg:'#181820',ink:'#f3f4f6',text:'#d1d5db',grid:'#33333f',L:24}];
+const SHAPES=['circle','square','triangle'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const LABELSETS=[['A','B','C','D','E','F','G','H'],['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['North','South','East','West','Central','Coastal','Inland','Metro']];
+const DIFF={
+ easy:{bars:[4,5],gapB:18,gapA:12,grid:false,pie:[3,4],pm:.6,pts:[6,7],ser:[2,3],gapL:22,cN:10,cCol:3,cSize:[34,40],cK:[1,4],sN:4,sSize:[34,40],sGap:60,noise:0},
+ medium:{bars:[5,7],gapB:9,gapA:8,grid:true,pie:[4,6],pm:.2,pts:[7,9],ser:[3,4],gapL:10,cN:18,cCol:5,cSize:[28,36],cK:[2,6],sN:6,sSize:[28,36],sGap:30,noise:40},
+ hard:{bars:[7,8],gapB:4,gapA:5,grid:true,pie:[6,8],pm:.06,pts:[9,11],ser:[4,5],gapL:5,cN:30,cCol:7,cSize:[24,30],cK:[3,8],sN:8,sSize:[24,30],sGap:12,noise:140}};
+const KINDS=[['bar','tallest'],['bar','shortest'],['bar','above'],['pie','largest'],['pie','smallest'],['line','end'],['line','peak'],['count','count'],['spatial','extreme'],['spatial','shape_of']];
+const KL={'bar:tallest':'Bar · tallest','bar:shortest':'Bar · shortest','bar:above':'Bar · count above line','pie:largest':'Pie · largest slice','pie:smallest':'Pie · smallest slice','line:end':'Line · highest at end','line:peak':'Line · peak position','count:count':'Counting shapes','spatial:extreme':'Spatial · extreme position','spatial:shape_of':'Attribute · shape of a color'};
+const FAMN={bar:'Bar charts',pie:'Pie charts',line:'Line charts',count:'Counting',spatial:'Spatial'};
+
+const cvs=document.createElement('canvas');cvs.width=W;cvs.height=H;
+const cx=cvs.getContext('2d',{willReadFrequently:true});
+const FONT='system-ui,-apple-system,Segoe UI,sans-serif';
+
+/* drawing helpers */
+function ground(th,title){cx.textAlign='left';cx.fillStyle=th.bg;cx.fillRect(0,0,W,H);
+  if(title){cx.fillStyle=th.ink;cx.font='600 15px '+FONT;cx.fillText(title,AX,30)}}
+function axes(th,grid){cx.font='11px '+FONT;cx.textAlign='right';
+  for(const t of [0,25,50,75,100]){const y=BASE-Math.round(t*PLOTH/100);
+    if(grid&&t>0){cx.fillStyle=th.grid;cx.fillRect(AX,y,RIGHT-AX,1)}
+    cx.fillStyle=th.text;cx.fillText(String(t),AX-8,y+4)}
+  cx.fillStyle=th.ink;cx.fillRect(AX,BASE,RIGHT-AX,2);cx.fillRect(AX-2,TOPY-8,2,PLOTH+10);cx.textAlign='center'}
+function speckle(r,n){for(let i=0;i<n;i++){const g=ri(r,115,165);cx.fillStyle=`rgb(${g},${g},${g})`;cx.fillRect(ri(r,4,W-6),ri(r,4,H-6),2,2)}}
+function drawShape(sh,x,y,s,col){cx.fillStyle=col;
+  if(sh==='circle'){cx.beginPath();cx.arc(x,y,s/2,0,Math.PI*2);cx.fill()}
+  else if(sh==='square'){cx.fillRect(Math.round(x-s/2),Math.round(y-s/2),s,s)}
+  else{cx.beginPath();cx.moveTo(x,y-s/2);cx.lineTo(x+s/2,y+s/2);cx.lineTo(x-s/2,y+s/2);cx.closePath();cx.fill()}}
+function place(r,items){const order=items.map((_,i)=>i).sort((a,b)=>items[b].size-items[a].size),pos=[];
+  for(const i of order){let ok=false;
+    for(let t=0;t<700&&!ok;t++){const x=ri(r,30,W-30),y=ri(r,30,H-30);
+      if(pos.every(p=>Math.hypot(p.x-x,p.y-y)>.75*(items[i].size+items[p.i].size)+4)){pos.push({i,x,y});ok=true}}
+    if(!ok)return null}
+  const out=[];pos.forEach(p=>out[p.i]={x:p.x,y:p.y});return out}
+
+/* pixel reading helpers (verifier side: sees only ImageData and the theme background) */
+const isSat=(d,o,t=70)=>Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])>t;
+function frame(img,bgL){const d=img.data,rows=new Int32Array(H),cols=new Int32Array(W);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4;if(Math.abs(lum(d[o],d[o+1],d[o+2])-bgL)>150){rows[y]++;cols[x]++}}
+  let mr=0,mc=0;for(const v of rows)mr=Math.max(mr,v);for(const v of cols)mc=Math.max(mc,v);
+  let baseY=-1,axisX=-1;for(let y=0;y<H;y++)if(rows[y]>=.9*mr){baseY=y;break}
+  for(let x=0;x<W;x++)if(cols[x]>=.9*mc){axisX=x;break}
+  return{baseY,axisX}}
+function components(img){const d=img.data,N=W*H,cls=new Int8Array(N).fill(-1);
+  for(let i=0,p=0;p<N;i+=4,p++){if(!isSat(d,i,60))continue;const[k,dist]=nearest(d[i],d[i+1],d[i+2]);if(dist<40)cls[p]=k}
+  const seen=new Uint8Array(N),stack=new Int32Array(N),out=[];
+  for(let s=0;s<N;s++){if(cls[s]<0||seen[s])continue;const k=cls[s];let sp=0,area=0,x0=W,x1=0,y0=H,y1=0;stack[sp++]=s;seen[s]=1;
+    while(sp){const p=stack[--sp],x=p%W,y=(p/W)|0;area++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      if(x>0&&!seen[p-1]&&cls[p-1]===k){seen[p-1]=1;stack[sp++]=p-1}
+      if(x<W-1&&!seen[p+1]&&cls[p+1]===k){seen[p+1]=1;stack[sp++]=p+1}
+      if(y>0&&!seen[p-W]&&cls[p-W]===k){seen[p-W]=1;stack[sp++]=p-W}
+      if(y<H-1&&!seen[p+W]&&cls[p+W]===k){seen[p+W]=1;stack[sp++]=p+W}}
+    if(area>=40){const ratio=area/((x1-x0+1)*(y1-y0+1));
+      out.push({k,shape:ratio>.88?'square':ratio>=.62?'circle':'triangle',cx:(x0+x1)/2,cy:(y0+y1)/2})}}
+  return out}
+
+/* ---------- generators: each returns {question,options,answerType,answer,render(th),verify(img,th)} ---------- */
+function genBar(sub,D,r){
+  const n=ri(r,D.bars[0],D.bars[1]),set=pick(r,LABELSETS.filter(x=>x.length>=n)),labels=set.slice(0,n),cols=Array.from({length:n},()=>ri(r,0,7));
+  const title=pick(r,['Units sold by region','Weekly visitors','Quarterly output','Survey responses','Lab sample counts']);
+  let v,ans,q,T=null,cnt=0;
+  if(sub==='tallest'){const t=ri(r,0,n-1);v=Array.from({length:n},()=>ri(r,25,80));const sec=Math.max(...v.filter((_,i)=>i!==t));v[t]=Math.min(98,sec+D.gapB);ans=labels[t];q='Which bar is the tallest?'}
+  else if(sub==='shortest'){const s=ri(r,0,n-1);v=Array.from({length:n},()=>ri(r,40,92));const sec=Math.min(...v.filter((_,i)=>i!==s));v[s]=Math.max(6,sec-D.gapB);ans=labels[s];q='Which bar is the shortest?'}
+  else{do{T=ri(r,40,70);v=Array.from({length:n},()=>{let x=ri(r,15,95);if(Math.abs(x-T)<D.gapA)x=T+(r()<.5?-1:1)*D.gapA;return Math.max(5,Math.min(98,x))});cnt=v.filter(x=>x>T).length}while(cnt<1||cnt>n-1);
+    ans=String(cnt);q='How many bars are taller than the dashed line?'}
+  return{question:q,options:sub==='above'?null:labels,answerType:sub==='above'?'number':'label',answer:ans,
+    render(th){ground(th,title);axes(th,D.grid);if(D.noise)speckle(r,D.noise);
+      const x0=AX+20,slot=(RIGHT-x0)/n,bw=Math.round(slot*.62);cx.font='11px '+FONT;
+      v.forEach((val,i)=>{const h=Math.round(val*PLOTH/100),x=Math.round(x0+i*slot+(slot-bw)/2);
+        cx.fillStyle=css(cols[i]);cx.fillRect(x,BASE-h,bw,h);cx.fillStyle=th.text;cx.textAlign='center';cx.fillText(labels[i],x+bw/2,BASE+20)});
+      if(T!==null){const yv=BASE-Math.round(T*PLOTH/100);cx.fillStyle=th.ink;for(let x=AX+2;x<RIGHT;x+=11)cx.fillRect(x,yv-1,7,2)}},
+    verify(img,th){const d=img.data,f=frame(img,th.L),y=f.baseY-3,runs=[];let s=-1;
+      for(let x=f.axisX+3;x<=W;x++){const sat=x<W&&isSat(d,(y*W+x)*4);if(sat&&s<0)s=x;if(!sat&&s>=0){if(x-s>=8)runs.push([s,x-1]);s=-1}}
+      if(runs.length!==n)return'ERR';
+      const hs=runs.map(([a,b])=>{const c=(a+b)>>1;let t=0;for(;t<f.baseY;t++)if(isSat(d,(t*W+c)*4))break;return{h:f.baseY-t,t}});
+      if(sub==='tallest'){let b=0;hs.forEach((o,i)=>{if(o.h>hs[b].h)b=i});return labels[b]}
+      if(sub==='shortest'){let b=0;hs.forEach((o,i)=>{if(o.h<hs[b].h)b=i});return labels[b]}
+      const sx0=f.axisX+4,sx1=runs[0][0]-2,rows=[];
+      for(let yy=42;yy<f.baseY-4;yy++){let c=0;for(let x=sx0;x<=sx1;x++){const o=(yy*W+x)*4;if(Math.abs(lum(d[o],d[o+1],d[o+2])-th.L)>150)c++}if(c>=3)rows.push(yy)}
+      if(!rows.length)return'ERR';const lc=rows.reduce((a,b)=>a+b,0)/rows.length+.5;
+      return String(hs.filter(o=>o.t<lc).length)}}}
+
+function genPie(sub,D,r){
+  const n=ri(r,D.pie[0],D.pie[1]),cols=shuffle(r,[0,1,2,3,4,5,6,7]).slice(0,n);
+  const title=pick(r,['Market share','Budget split','Traffic sources','Energy mix']);
+  const t=ri(r,0,n-1);let w=Array.from({length:n},()=>sub==='largest'?1+2*r():1.6+2.4*r());
+  if(sub==='largest'){const sec=Math.max(...w.filter((_,i)=>i!==t));w[t]=sec*(1+D.pm)}
+  else{const sec=Math.min(...w.filter((_,i)=>i!==t));w[t]=sec/(1+D.pm)}
+  const sum=w.reduce((a,b)=>a+b,0),fr=w.map(x=>x/sum),rot=r()*Math.PI*2,names=cols.map(i=>PAL[i][0]);
+  return{question:sub==='largest'?'Which color is the largest slice?':'Which color is the smallest slice?',options:names.slice().sort(),answerType:'label',answer:names[t],
+    render(th){ground(th,title);if(D.noise)speckle(r,D.noise);const cxp=W/2,cyp=H/2+16,R=128;let a=-Math.PI/2+rot;
+      fr.forEach((f,i)=>{cx.beginPath();cx.moveTo(cxp,cyp);cx.arc(cxp,cyp,R,a,a+f*Math.PI*2);cx.closePath();cx.fillStyle=css(cols[i]);cx.fill();cx.strokeStyle=th.bg;cx.lineWidth=2;cx.stroke();a+=f*Math.PI*2})},
+    verify(img){const d=img.data;let x0=W,x1=0,y0=H,y1=0;
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isSat(d,(y*W+x)*4)){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+      const c1=(x0+x1+1)/2,c2=(y0+y1+1)/2,rad=(x1-x0+1)/2*.6,tally={};let tot=0;
+      for(let i=0;i<3600;i++){const a=i/3600*Math.PI*2,x=Math.round(c1+rad*Math.cos(a)),y=Math.round(c2+rad*Math.sin(a)),o=(y*W+x)*4,[k,dist]=nearest(d[o],d[o+1],d[o+2]);
+        if(dist<60){tally[k]=(tally[k]||0)+1;tot++}}
+      const ks=Object.keys(tally).filter(k=>tally[k]>=18);if(ks.length!==n)return'ERR';
+      ks.sort((a,b)=>tally[b]-tally[a]);return PAL[+(sub==='largest'?ks[0]:ks[ks.length-1])][0]}}}
+
+function genLine(sub,D,r){
+  const peak=sub==='peak',np=peak?Math.min(11,ri(r,D.pts[0]+1,D.pts[1]+1)):ri(r,D.pts[0],D.pts[1]),S=peak?1:ri(r,D.ser[0],D.ser[1]);
+  const labels=MONTHS.slice(0,np),cols=shuffle(r,[0,1,2,3,4,5,6,7]).slice(0,S),title=pick(r,['Monthly signups by product','Sensor readings','Revenue by segment']);
+  const walk=(lo,hi)=>{let x=ri(r,lo+10,hi-10);return Array.from({length:np},()=>{x=Math.max(lo,Math.min(hi,x+ri(r,-14,14)));return x})};
+  let vals,ans;
+  if(!peak){vals=cols.map(()=>walk(12,78));const w=ri(r,0,S-1),sec=Math.max(...vals.filter((_,i)=>i!==w).map(a=>a[np-1]));vals[w][np-1]=Math.min(97,sec+D.gapL);ans=PAL[cols[w]][0]}
+  else{vals=[walk(12,68)];const p=ri(r,1,np-2),sec=Math.max(...vals[0].filter((_,i)=>i!==p));vals[0][p]=Math.min(97,sec+D.gapL);ans=labels[p]}
+  const x0=AX+28,xs=Array.from({length:np},(_,i)=>Math.round(x0+i*(RIGHT-20-x0)/(np-1)));
+  return{question:peak?'At which label does the line reach its highest point?':'Which line ends highest at the last point on the right?',
+    options:peak?labels:cols.map(i=>PAL[i][0]).sort(),answerType:'label',answer:ans,
+    render(th){ground(th,title);axes(th,D.grid);if(D.noise)speckle(r,D.noise);cx.font='11px '+FONT;
+      xs.forEach((x,i)=>{cx.fillStyle=th.ink;cx.fillRect(x-1,BASE+2,2,5);cx.fillStyle=th.text;cx.textAlign='center';cx.fillText(labels[i],x,BASE+22)});
+      vals.forEach((vs,s)=>{cx.strokeStyle=css(cols[s]);cx.lineWidth=3;cx.lineJoin='round';cx.beginPath();
+        vs.forEach((v,i)=>{const y=BASE-Math.round(v*PLOTH/100);i?cx.lineTo(xs[i],y):cx.moveTo(xs[i],y)});cx.stroke();
+        cx.fillStyle=css(cols[s]);vs.forEach((v,i)=>{cx.beginPath();cx.arc(xs[i],BASE-Math.round(v*PLOTH/100),4.5,0,Math.PI*2);cx.fill()})})},
+    verify(img,th){const d=img.data,f=frame(img,th.L),y=f.baseY+4,ticks=[];let s=-1;
+      for(let x=f.axisX+3;x<=W;x++){const ink=x<W&&Math.abs(lum(d[(y*W+x)*4],d[(y*W+x)*4+1],d[(y*W+x)*4+2])-th.L)>150;if(ink&&s<0)s=x;if(!ink&&s>=0){ticks.push(Math.ceil((s+x-1)/2));s=-1}}
+      if(ticks.length!==np)return'ERR';
+      const topAt=c=>{for(let t=0;t<f.baseY;t++){const o=(t*W+c)*4,[k,dist]=nearest(d[o],d[o+1],d[o+2]);if(dist<30&&isSat(d,o))return{t,k}}return null};
+      if(peak){let b=-1,bt=1e9;ticks.forEach((c,i)=>{const o=topAt(c);if(o&&o.t<bt){bt=o.t;b=i}});return b<0?'ERR':labels[b]}
+      const o=topAt(ticks[np-1]);return o?PAL[o.k][0]:'ERR'}}}
+
+function genCount(D,r){
+  const cols=shuffle(r,[0,1,2,3,4,5,6,7]).slice(0,D.cCol),tc=pick(r,cols),ts=pick(r,SHAPES),k=ri(r,D.cK[0],D.cK[1]);
+  const items=[];for(let i=0;i<k;i++)items.push({c:tc,s:ts});
+  while(items.length<D.cN){const c=pick(r,cols),s=pick(r,SHAPES);if(!(c===tc&&s===ts))items.push({c,s})}
+  items.forEach(it=>it.size=ri(r,D.cSize[0],D.cSize[1]));
+  let pos=null;for(let t=0;t<12&&!pos;t++)pos=place(r,items);if(!pos)throw new Error('placement');
+  return{question:`How many ${PAL[tc][0].toLowerCase()} ${ts}s are in the image?`,options:null,answerType:'number',answer:String(k),
+    render(th){ground(th,null);if(D.noise)speckle(r,D.noise);items.forEach((it,i)=>drawShape(it.s,pos[i].x,pos[i].y,it.size,css(it.c)))},
+    verify(img){const cs=components(img);if(cs.length!==items.length)return'ERR';return String(cs.filter(c=>c.k===tc&&c.shape===ts).length)}}}
+
+function genSpatial(sub,D,r){
+  const cols=shuffle(r,[0,1,2,3,4,5,6,7]).slice(0,D.sN);
+  const items=cols.map(c=>({c,s:pick(r,SHAPES),size:ri(r,D.sSize[0],D.sSize[1])}));
+  const dir=pick(r,['left','right','top','bottom']),axis=dir==='left'||dir==='right'?'x':'y',sign=dir==='left'||dir==='top'?1:-1;
+  let pos=null;
+  for(let t=0;t<150&&!pos;t++){const p=place(r,items);if(!p)continue;
+    if(sub==='extreme'){const v=p.map(q=>sign*q[axis]).sort((a,b)=>a-b);if(v[1]-v[0]<D.sGap)continue}
+    pos=p}
+  if(!pos)throw new Error('placement');
+  const tIdx=ri(r,0,items.length-1),phr={left:'farthest to the left',right:'farthest to the right',top:'closest to the top of the image',bottom:'closest to the bottom of the image'}[dir];
+  let ans,q,opts;
+  if(sub==='extreme'){let b=0;pos.forEach((p,i)=>{if(sign*p[axis]<sign*pos[b][axis])b=i});ans=PAL[items[b].c][0];q=`What color is the shape ${phr}?`;opts=cols.map(c=>PAL[c][0]).sort()}
+  else{ans=items[tIdx].s;q=`What shape is the ${PAL[items[tIdx].c][0].toLowerCase()} one?`;opts=SHAPES}
+  return{question:q,options:opts,answerType:'label',answer:ans,
+    render(th){ground(th,null);if(D.noise)speckle(r,D.noise);items.forEach((it,i)=>drawShape(it.s,pos[i].x,pos[i].y,it.size,css(it.c)))},
+    verify(img){const cs=components(img);if(cs.length!==items.length)return'ERR';
+      if(sub==='shape_of'){const c=cs.find(c=>c.k===items[tIdx].c);return c?c.shape:'ERR'}
+      let b=cs[0];for(const c of cs){if(sign*c['c'+axis]<sign*b['c'+axis])b=c}return PAL[b.k][0]}}}
+
+function makeSpec(fam,sub,d,r){const D=DIFF[d];
+  return fam==='bar'?genBar(sub,D,r):fam==='pie'?genPie(sub,D,r):fam==='line'?genLine(sub,D,r):fam==='count'?genCount(D,r):genSpatial(sub,D,r)}
+const hash=(s,i,a)=>((s*2654435761)^(i*40503)^(a*9973))>>>0;
+
+/* produce one task; re-roll when the pixel reader disagrees with the spec */
+function produce(fam,sub,diff,seed,i,noRetry){
+  let spec,pix='ERR',ok=false,att=0,th;
+  for(;att<(noRetry?1:4);att++){
+    const r=rng(hash(seed,i,att));th=pick(r,THEMES);
+    try{spec=makeSpec(fam,sub,diff,r);spec.render(th);pix=spec.verify(cx.getImageData(0,0,W,H),th)}catch(e){spec=null;pix='ERR'}
+    if(spec&&typeof spec.answer==='string'&&spec.answer!==''&&pix===spec.answer){ok=true;att++;break}}
+  return{spec,ok,pix,att,theme:THEMES.indexOf(th)}}
+const wait=()=>new Promise(r=>setTimeout(r));
+
+/* ---------- Dataset state and generate tab ---------- */
+let ds={items:[],seed:0,stats:null};
+let results={};
+const kindKey=it=>it.family+':'+it.sub;
+
+async function generate(){
+  const fams=[...document.querySelectorAll('#fams input:checked')].map(i=>i.value);
+  if(!fams.length){toast('Pick at least one task family.');return}
+  const n=Math.max(5,Math.min(200,+$('#count').value||30)),seed=+$('#seed').value||1,dsel=$('#diff').value;
+  const kinds=KINDS.filter(k=>fams.includes(k[0])),pr=$('#gprog');
+  pr.hidden=false;pr.max=n;pr.value=0;$('#go').disabled=true;
+  const items=[];let rerolled=0,rejected=0;const rr=rng(seed);
+  for(let i=0;i<n;i++){
+    const[fam,sub]=kinds[i%kinds.length],diff=dsel==='mixed'?['easy','medium','hard'][Math.floor(i/kinds.length)%3]:dsel;
+    const o=produce(fam,sub,diff,seed,i);
+    if(o.att>1)rerolled++;
+    if(!o.ok){rejected++}else{
+      items.push({id:'T'+String(items.length+1).padStart(3,'0'),family:fam,sub,diff,theme:o.theme,question:o.spec.question,options:o.spec.options,answerType:o.spec.answerType,answer:o.spec.answer,url:cvs.toDataURL('image/png')})}
+    if(i%4===3){pr.value=i+1;await wait()}}
+  pr.hidden=true;$('#go').disabled=false;
+  ds={items,seed,stats:{n,kept:items.length,rerolled,rejected}};results={};
+  renderGen();renderModels();renderResults();toast(`Kept ${items.length} verified tasks.`)}
+
+function renderGen(){
+  const s=ds.stats;if(!s)return;
+  $('#stats').innerHTML=[[s.kept,'verified tasks'],[s.rerolled,'re-rolled after a mismatch'],[s.rejected,'discarded'],[new Set(ds.items.map(kindKey)).size,'task types']].map(a=>`<div class="stat"><b>${a[0]}</b><small>${a[1]}</small></div>`).join('');
+  $('#gallery').innerHTML=ds.items.map(it=>`<figure class="card"><img loading="lazy" alt="${esc(it.id)}: ${esc(it.question)}" src="${it.url}"><figcaption><div>${esc(it.question)}</div><div class="meta"><span class="pill k">${esc(KL[kindKey(it)])}</span><span class="pill k">${it.diff}</span></div><div class="meta"><span class="pill ok">✓ pixels agree</span><span>Answer: <b>${esc(it.answer)}</b></span></div></figcaption></figure>`).join('');
+  $('#exp-ds').disabled=false}
+
+async function validate(){
+  const per=25,out={},pr=$('#gprog');pr.hidden=false;pr.max=KINDS.length*3*per;pr.value=0;$('#val').disabled=true;let done=0,bad=0;
+  for(const[fam,sub]of KINDS)for(const d of ['easy','medium','hard']){
+    let ok=0;for(let i=0;i<per;i++){const o=produce(fam,sub,d,9000+done,i,true);if(o.ok)ok++;else bad++;done++;if(done%10===0){pr.value=done;await wait()}}
+    out[fam+':'+sub+':'+d]=ok}
+  pr.hidden=true;$('#val').disabled=false;
+  const total=KINDS.length*3*per;
+  $('#vout').innerHTML=`<div class="note"><b>${total-bad} of ${total}</b> freshly generated tasks (${per} per task type and difficulty) were re-derived correctly from pixels alone.</div><div class="scroll"><table><tr><th>Task type</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>${KINDS.map(([f,s])=>`<tr><td>${esc(KL[f+':'+s])}</td>${['easy','medium','hard'].map(d=>{const v=out[f+':'+s+':'+d];return`<td class="${v<per?'zero':''}">${v}/${per}</td>`}).join('')}</tr>`).join('')}</table></div>`}
+
+/* ---------- Evaluate ---------- */
+let sampleFn=null,sampleImages=false,abort=null;
+const MODELS=[{id:'q',name:'Claude · fast tier',tier:'quick',claude:true},{id:'d',name:'Claude · standard tier',tier:'default',claude:true},{id:'c',name:'Claude · deep tier',tier:'complex',claude:true},{id:'rand',name:'Random guess',rand:true}];
+try{window.claude&&claude.use&&claude.use('sample').then(async s=>{sampleFn=s;try{const l=await s.limits();sampleImages=!!(l&&l.images)}catch(e){sampleImages=true}renderModels()}).catch(()=>{})}catch(e){}
+function renderModels(){
+  const has=ds.items.length>0;
+  $('#models').innerHTML=MODELS.map(m=>{const off=m.claude&&!(sampleFn&&sampleImages);
+    return`<label class="model"><input type="checkbox" value="${m.id}" ${off?'disabled':'checked'}><span><b>${esc(m.name)}</b><small>${m.claude?(off?'Not available in this view':'Reads the image and answers'):'Picks a valid option at random'}</small></span></label>`}).join('');
+  $('#run').disabled=!has;$('#eval-note').textContent=has?`${ds.items.length} verified tasks ready. Choose who answers.`:'Generate a dataset first. Then pick who answers: Claude at different speed tiers, a random guesser, yourself, or answers pasted in from any other model.'}
+const WORDS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+function normalize(it,raw){const t=String(raw==null?'':raw).trim().toLowerCase().replace(/[.!"'`*]/g,'');
+  if(it.answerType==='number'){const m=t.match(/\d+/);if(m)return m[0];for(const w in WORDS)if(new RegExp('\\b'+w+'\\b').test(t))return String(WORDS[w]);return t}
+  const opts=(it.options||[]).map(o=>o.toLowerCase());if(opts.includes(t))return t;
+  let best=null,bi=1e9;for(const o of opts){const m=t.search(new RegExp('\\b'+o.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b'));if(m>=0&&m<bi){bi=m;best=o}}
+  return best||t}
+const prompt_=it=>`${it.question}\n${it.options?'Choose one of: '+it.options.join(', ')+'.':'Reply with a whole number.'}\nReply with only the answer, nothing else.`;
+function dataURLtoBlob(u){const[h,b]=u.split(',');const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})}
+function record(name,it,raw){const m=results[name]=results[name]||{name,answers:{}};const norm=normalize(it,raw);m.answers[it.id]={raw:String(raw),norm,ok:norm===it.answer.toLowerCase()}}
+async function runEval(){
+  const sel=[...document.querySelectorAll('#models input:checked')].map(i=>MODELS.find(m=>m.id===i.value));
+  if(!sel.length){toast('Select at least one model.');return}
+  abort=new AbortController();$('#run').disabled=true;$('#stop').disabled=false;
+  const pr=$('#eprog'),total=sel.length*ds.items.length;pr.hidden=false;pr.max=total;pr.value=0;let done=0,fail=0,stopMsg='';
+  for(const m of sel){
+    results[m.name]={name:m.name,answers:{}};
+    if(m.rand){const r=rng(ds.seed+7);for(const it of ds.items){record(m.name,it,it.options?pick(r,it.options):ri(r,1,8));pr.value=++done}continue}
+    let idx=0;
+    const worker=async()=>{while(idx<ds.items.length&&!abort.signal.aborted&&!stopMsg){const it=ds.items[idx++];
+      for(let a=0;a<2;a++){try{const res=await sampleFn(prompt_(it),{images:[dataURLtoBlob(it.url)],modelTier:m.tier,cache:false,signal:abort.signal});record(m.name,it,res.text);break}
+        catch(e){if(abort.signal.aborted)return;if(e&&e.code==='not_granted'){stopMsg='Access to Claude was not granted for this page.';return}
+          if(e&&e.code==='rate_limited'&&a===0){await new Promise(r=>setTimeout(r,3000));continue}
+          fail++;record(m.name,it,'(no answer)');break}}
+      pr.value=++done;$('#estatus').textContent=`${m.name}: ${Math.min(idx,ds.items.length)} of ${ds.items.length}`}};
+    await Promise.all([worker(),worker(),worker()]);
+    if(abort.signal.aborted||stopMsg)break}
+  pr.hidden=true;$('#run').disabled=false;$('#stop').disabled=true;
+  $('#estatus').textContent=stopMsg||(abort.signal.aborted?'Stopped. Partial results kept.':fail?`Done. ${fail} tasks got no answer and count as wrong.`:'Done.');
+  renderResults();if(Object.keys(results).length)showTab('res')}
+
+/* human baseline */
+let hi=0;
+function humanNext(){const box=$('#hbox'),lim=Math.min(20,ds.items.length);
+  if(hi>=lim){box.innerHTML='<p class="note">Finished. Open Results to see how you did.</p>';renderResults();return}
+  const it=ds.items[hi];
+  box.innerHTML=`<div class="human"><img alt="Task image" src="${it.url}"><div><div class="note" style="margin:0">Task ${hi+1} of ${lim}</div><b>${esc(it.question)}</b><div class="opts" id="hopts"></div></div></div>`;
+  const o=$('#hopts');
+  if(it.options){it.options.forEach(v=>{const b=document.createElement('button');b.className='btn';b.textContent=v;b.onclick=()=>{record('You',it,v);hi++;humanNext()};o.appendChild(b)})}
+  else{o.innerHTML='<input id="hnum" type="number" min="0" style="width:90px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px"> <button class="btn primary" id="hok">Submit</button>';
+    const go=()=>{const v=$('#hnum').value;if(v==='')return;record('You',it,v);hi++;humanNext()};$('#hok').onclick=go;$('#hnum').onkeydown=e=>{if(e.key==='Enter')go()};$('#hnum').focus()}}
+
+/* ---------- Results ---------- */
+function wilson(c,n){if(!n)return[0,0];const z=1.96,p=c/n,d=1+z*z/n,m=p+z*z/(2*n),s=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(m-s)/d,(m+s)/d]}
+const pct=x=>Math.round(x*100);
+function stat(m,fn){let c=0,n=0;for(const it of ds.items){const a=m.answers[it.id];if(!a||!fn(it))continue;n++;if(a.ok)c++}return{c,n}}
+function cell(s){if(!s.n)return'<td>–</td>';const p=s.c/s.n;return`<td class="bar${s.c===0?' zero':''}" style="--p:${p*100}%">${pct(p)}%<small>${s.c}/${s.n}</small></td>`}
+function renderResults(){
+  const ms=Object.values(results).filter(m=>Object.keys(m.answers).length);
+  $('#res-empty').hidden=ms.length>0;$('#res-body').hidden=!ms.length;if(!ms.length)return;
+  $('#rcards').innerHTML=ms.map(m=>{const s=stat(m,()=>true),ci=wilson(s.c,s.n);return`<div class="big"><b>${esc(m.name)}</b><div class="v">${pct(s.c/s.n)}%</div><small>${s.c} of ${s.n} correct · 95% range ${pct(ci[0])}–${pct(ci[1])}%</small></div>`}).join('');
+  const present=KINDS.filter(([f,s])=>ds.items.some(it=>it.family===f&&it.sub===s));
+  const lines=[];
+  for(const m of ms){if(m.name==='Random guess')continue;
+    let worst=null;for(const[f,s]of present){const st=stat(m,it=>it.family===f&&it.sub===s);if(st.n>=3&&(!worst||st.c/st.n<worst.p))worst={p:st.c/st.n,st,l:KL[f+':'+s]}}
+    const e=stat(m,it=>it.diff==='easy'),h=stat(m,it=>it.diff==='hard');
+    let t=`<b>${esc(m.name)}</b>: `;if(worst)t+=`weakest on ${esc(worst.l)} (${pct(worst.p)}%, ${worst.st.c}/${worst.st.n}). `;
+    if(e.n&&h.n)t+=`Easy ${pct(e.c/e.n)}% → hard ${pct(h.c/h.n)}%. `;
+    const errs=ds.items.filter(it=>it.answerType==='number'&&m.answers[it.id]&&/^\d+$/.test(m.answers[it.id].norm)).map(it=>Math.abs(+m.answers[it.id].norm-+it.answer));
+    if(errs.length>=3)t+=`Counts are off by ${(errs.reduce((a,b)=>a+b,0)/errs.length).toFixed(1)} on average.`;
+    lines.push(`<li>${t}</li>`)}
+  $('#insights').innerHTML=lines.join('');
+  const head='<tr><th>Task type</th>'+ms.map(m=>`<th>${esc(m.name)}</th>`).join('')+'</tr>';
+  $('#ktable').innerHTML=head+present.map(([f,s])=>`<tr><td>${esc(KL[f+':'+s])}</td>${ms.map(m=>cell(stat(m,it=>it.family===f&&it.sub===s))).join('')}</tr>`).join('');
+  $('#dtable').innerHTML=head+['easy','medium','hard'].filter(d=>ds.items.some(it=>it.diff===d)).map(d=>`<tr><td style="text-transform:capitalize">${d}</td>${ms.map(m=>cell(stat(m,it=>it.diff===d))).join('')}</tr>`).join('');
+  const only=$('#errs').checked;
+  let rows=ds.items.filter(it=>ms.some(m=>m.answers[it.id]));if(only)rows=rows.filter(it=>ms.some(m=>m.answers[it.id]&&!m.answers[it.id].ok));
+  $('#itable').innerHTML='<tr><th>Image</th><th>Question</th><th>Truth</th><th>Answers</th></tr>'+rows.slice(0,80).map(it=>`<tr><td><img alt="${esc(it.id)}" src="${it.url}"></td><td>${esc(it.question)}<br><small>${esc(KL[kindKey(it)])} · ${it.diff}</small></td><td><b>${esc(it.answer)}</b></td><td>${ms.map(m=>{const a=m.answers[it.id];return a?`<span class="ans ${a.ok?'ok':'bad'}">${esc(m.name)}: ${esc(a.norm||a.raw)}</span>`:''}).join('')}</td></tr>`).join('')+(rows.length>80?`<tr><td colspan="4">Showing 80 of ${rows.length}. Export the CSV for all.</td></tr>`:'')}
+
+/* ---------- export, import, UI plumbing ---------- */
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3500)}
+async function saveFile(name,text){
+  try{const dl=window.claude&&await claude.use('downloads');if(dl){await dl.save({filename:name,data:text});toast('Saved '+name);return}}catch(e){if(e&&e.code==='declined')return}
+  try{await navigator.clipboard.writeText(text);toast('Downloads are unavailable here, so the file was copied to your clipboard.')}catch(e){toast('Could not save or copy the file.')}}
+function exportDataset(){saveFile('visual-task-factory-dataset.json',JSON.stringify({seed:ds.seed,image_size:[W,H],tasks:ds.items.map(it=>({id:it.id,family:it.family,type:KL[kindKey(it)],difficulty:it.diff,question:it.question,options:it.options,answer_type:it.answerType,answer:it.answer,verified_by_pixels:true,image_png_base64:it.url.split(',')[1]}))}))}
+function exportResults(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const rows=[['id','task_type','difficulty','question','truth','model','answer','correct']];
+  for(const m of Object.values(results))for(const it of ds.items){const a=m.answers[it.id];if(a)rows.push([it.id,KL[kindKey(it)],it.diff,it.question,it.answer,m.name,a.raw,a.ok?1:0])}
+  saveFile('visual-task-factory-results.csv',rows.map(r=>r.map(q).join(',')).join('\n'))}
+function importAnswers(){
+  if(!ds.items.length){toast('Generate a dataset first.');return}
+  let data;try{data=JSON.parse($('#itext').value)}catch(e){toast('That is not valid JSON.');return}
+  if(Array.isArray(data)){const o={};data.forEach(x=>{if(x&&x.id)o[x.id]=x.answer});data=o}
+  const name=($('#iname').value||'External model').trim();results[name]={name,answers:{}};let n=0;
+  for(const it of ds.items)if(data[it.id]!=null){record(name,it,data[it.id]);n++}
+  if(!n){delete results[name];toast('No task ids matched.');return}
+  renderResults();toast(`Scored ${n} answers for ${name}.`);showTab('res')}
+function showTab(t){['gen','eval','res'].forEach(k=>{$('#p-'+k).hidden=k!==t;$('#t-'+k).setAttribute('aria-selected',k===t)})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('#go').onclick=generate;$('#val').onclick=validate;$('#exp-ds').onclick=exportDataset;$('#run').onclick=runEval;
+$('#stop').onclick=()=>abort&&abort.abort();$('#iscore').onclick=importAnswers;$('#exp-res').onclick=exportResults;$('#errs').onchange=renderResults;
+$('#hstart').onclick=()=>{if(!ds.items.length){toast('Generate a dataset first.');return}hi=0;results['You']={name:'You',answers:{}};humanNext()};
+renderModels();
+generate();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+[
+ {
+  "type": "Bar \u00b7 tallest",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.08
+ },
+ {
+  "type": "Bar \u00b7 tallest",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.04
+ },
+ {
+  "type": "Bar \u00b7 tallest",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.03
+ },
+ {
+  "type": "Bar \u00b7 shortest",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.08
+ },
+ {
+  "type": "Bar \u00b7 shortest",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.04
+ },
+ {
+  "type": "Bar \u00b7 shortest",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.03
+ },
+ {
+  "type": "Bar \u00b7 count above line",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.3
+ },
+ {
+  "type": "Bar \u00b7 count above line",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.28
+ },
+ {
+  "type": "Bar \u00b7 count above line",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.24
+ },
+ {
+  "type": "Pie \u00b7 largest slice",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.06
+ },
+ {
+  "type": "Pie \u00b7 largest slice",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.11
+ },
+ {
+  "type": "Pie \u00b7 largest slice",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.07
+ },
+ {
+  "type": "Pie \u00b7 smallest slice",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.06
+ },
+ {
+  "type": "Pie \u00b7 smallest slice",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.11
+ },
+ {
+  "type": "Pie \u00b7 smallest slice",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.07
+ },
+ {
+  "type": "Line \u00b7 highest at end",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.15
+ },
+ {
+  "type": "Line \u00b7 highest at end",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.13
+ },
+ {
+  "type": "Line \u00b7 highest at end",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.12
+ },
+ {
+  "type": "Line \u00b7 peak position",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.24
+ },
+ {
+  "type": "Line \u00b7 peak position",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.09
+ },
+ {
+  "type": "Line \u00b7 peak position",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.1
+ },
+ {
+  "type": "Counting shapes",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.25
+ },
+ {
+  "type": "Counting shapes",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.19
+ },
+ {
+  "type": "Counting shapes",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.17
+ },
+ {
+  "type": "Spatial \u00b7 extreme position",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.12
+ },
+ {
+  "type": "Spatial \u00b7 extreme position",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.14
+ },
+ {
+  "type": "Spatial \u00b7 extreme position",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.12
+ },
+ {
+  "type": "Attribute \u00b7 shape of a color",
+  "difficulty": "easy",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.34
+ },
+ {
+  "type": "Attribute \u00b7 shape of a color",
+  "difficulty": "medium",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.34
+ },
+ {
+  "type": "Attribute \u00b7 shape of a color",
+  "difficulty": "hard",
+  "n": 100,
+  "agree": 100,
+  "agreement": 1,
+  "negative_control_agreement": 0.27
+ }
+]

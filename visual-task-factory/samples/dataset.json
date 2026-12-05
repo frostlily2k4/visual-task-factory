@@ -1,0 +1,493 @@
+{
+ "seed": 2025,
+ "tasks": [
+  {
+   "id": "T001",
+   "family": "bar",
+   "sub": "tallest",
+   "diff": "easy",
+   "question": "Which bar is the tallest?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answerType": "label",
+   "answer": "C",
+   "image": "images/T001.png"
+  },
+  {
+   "id": "T002",
+   "family": "bar",
+   "sub": "shortest",
+   "diff": "easy",
+   "question": "Which bar is the shortest?",
+   "options": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu"
+   ],
+   "answerType": "label",
+   "answer": "Mon",
+   "image": "images/T002.png"
+  },
+  {
+   "id": "T003",
+   "family": "bar",
+   "sub": "above",
+   "diff": "easy",
+   "question": "How many bars are taller than the dashed line?",
+   "options": null,
+   "answerType": "number",
+   "answer": "1",
+   "image": "images/T003.png"
+  },
+  {
+   "id": "T004",
+   "family": "pie",
+   "sub": "largest",
+   "diff": "easy",
+   "question": "Which color is the largest slice?",
+   "options": [
+    "Blue",
+    "Pink",
+    "Purple",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Purple",
+   "image": "images/T004.png"
+  },
+  {
+   "id": "T005",
+   "family": "pie",
+   "sub": "smallest",
+   "diff": "easy",
+   "question": "Which color is the smallest slice?",
+   "options": [
+    "Orange",
+    "Pink",
+    "Red",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Yellow",
+   "image": "images/T005.png"
+  },
+  {
+   "id": "T006",
+   "family": "line",
+   "sub": "end",
+   "diff": "easy",
+   "question": "Which line ends highest at the last point on the right?",
+   "options": [
+    "Blue",
+    "Teal"
+   ],
+   "answerType": "label",
+   "answer": "Teal",
+   "image": "images/T006.png"
+  },
+  {
+   "id": "T007",
+   "family": "line",
+   "sub": "peak",
+   "diff": "easy",
+   "question": "At which label does the line reach its highest point?",
+   "options": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug"
+   ],
+   "answerType": "label",
+   "answer": "May",
+   "image": "images/T007.png"
+  },
+  {
+   "id": "T008",
+   "family": "count",
+   "sub": "count",
+   "diff": "easy",
+   "question": "How many red circles are in the image?",
+   "options": null,
+   "answerType": "number",
+   "answer": "1",
+   "image": "images/T008.png"
+  },
+  {
+   "id": "T009",
+   "family": "spatial",
+   "sub": "extreme",
+   "diff": "easy",
+   "question": "What color is the shape closest to the top of the image?",
+   "options": [
+    "Orange",
+    "Purple",
+    "Red",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Yellow",
+   "image": "images/T009.png"
+  },
+  {
+   "id": "T010",
+   "family": "spatial",
+   "sub": "shape_of",
+   "diff": "easy",
+   "question": "What shape is the red one?",
+   "options": [
+    "circle",
+    "square",
+    "triangle"
+   ],
+   "answerType": "label",
+   "answer": "triangle",
+   "image": "images/T010.png"
+  },
+  {
+   "id": "T011",
+   "family": "bar",
+   "sub": "tallest",
+   "diff": "medium",
+   "question": "Which bar is the tallest?",
+   "options": [
+    "North",
+    "South",
+    "East",
+    "West",
+    "Central",
+    "Coastal"
+   ],
+   "answerType": "label",
+   "answer": "West",
+   "image": "images/T011.png"
+  },
+  {
+   "id": "T012",
+   "family": "bar",
+   "sub": "shortest",
+   "diff": "medium",
+   "question": "Which bar is the shortest?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "answerType": "label",
+   "answer": "E",
+   "image": "images/T012.png"
+  },
+  {
+   "id": "T013",
+   "family": "bar",
+   "sub": "above",
+   "diff": "medium",
+   "question": "How many bars are taller than the dashed line?",
+   "options": null,
+   "answerType": "number",
+   "answer": "3",
+   "image": "images/T013.png"
+  },
+  {
+   "id": "T014",
+   "family": "pie",
+   "sub": "largest",
+   "diff": "medium",
+   "question": "Which color is the largest slice?",
+   "options": [
+    "Orange",
+    "Pink",
+    "Purple",
+    "Red",
+    "Teal",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Red",
+   "image": "images/T014.png"
+  },
+  {
+   "id": "T015",
+   "family": "pie",
+   "sub": "smallest",
+   "diff": "medium",
+   "question": "Which color is the smallest slice?",
+   "options": [
+    "Orange",
+    "Pink",
+    "Purple",
+    "Red",
+    "Teal",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Orange",
+   "image": "images/T015.png"
+  },
+  {
+   "id": "T016",
+   "family": "line",
+   "sub": "end",
+   "diff": "medium",
+   "question": "Which line ends highest at the last point on the right?",
+   "options": [
+    "Blue",
+    "Orange",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Yellow",
+   "image": "images/T016.png"
+  },
+  {
+   "id": "T017",
+   "family": "line",
+   "sub": "peak",
+   "diff": "medium",
+   "question": "At which label does the line reach its highest point?",
+   "options": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug"
+   ],
+   "answerType": "label",
+   "answer": "Apr",
+   "image": "images/T017.png"
+  },
+  {
+   "id": "T018",
+   "family": "count",
+   "sub": "count",
+   "diff": "medium",
+   "question": "How many orange triangles are in the image?",
+   "options": null,
+   "answerType": "number",
+   "answer": "6",
+   "image": "images/T018.png"
+  },
+  {
+   "id": "T019",
+   "family": "spatial",
+   "sub": "extreme",
+   "diff": "medium",
+   "question": "What color is the shape farthest to the right?",
+   "options": [
+    "Blue",
+    "Green",
+    "Orange",
+    "Pink",
+    "Purple",
+    "Teal"
+   ],
+   "answerType": "label",
+   "answer": "Teal",
+   "image": "images/T019.png"
+  },
+  {
+   "id": "T020",
+   "family": "spatial",
+   "sub": "shape_of",
+   "diff": "medium",
+   "question": "What shape is the red one?",
+   "options": [
+    "circle",
+    "square",
+    "triangle"
+   ],
+   "answerType": "label",
+   "answer": "circle",
+   "image": "images/T020.png"
+  },
+  {
+   "id": "T021",
+   "family": "bar",
+   "sub": "tallest",
+   "diff": "hard",
+   "question": "Which bar is the tallest?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "answerType": "label",
+   "answer": "H",
+   "image": "images/T021.png"
+  },
+  {
+   "id": "T022",
+   "family": "bar",
+   "sub": "shortest",
+   "diff": "hard",
+   "question": "Which bar is the shortest?",
+   "options": [
+    "North",
+    "South",
+    "East",
+    "West",
+    "Central",
+    "Coastal",
+    "Inland",
+    "Metro"
+   ],
+   "answerType": "label",
+   "answer": "West",
+   "image": "images/T022.png"
+  },
+  {
+   "id": "T023",
+   "family": "bar",
+   "sub": "above",
+   "diff": "hard",
+   "question": "How many bars are taller than the dashed line?",
+   "options": null,
+   "answerType": "number",
+   "answer": "2",
+   "image": "images/T023.png"
+  },
+  {
+   "id": "T024",
+   "family": "pie",
+   "sub": "largest",
+   "diff": "hard",
+   "question": "Which color is the largest slice?",
+   "options": [
+    "Blue",
+    "Orange",
+    "Pink",
+    "Purple",
+    "Red",
+    "Teal",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Teal",
+   "image": "images/T024.png"
+  },
+  {
+   "id": "T025",
+   "family": "pie",
+   "sub": "smallest",
+   "diff": "hard",
+   "question": "Which color is the smallest slice?",
+   "options": [
+    "Blue",
+    "Green",
+    "Orange",
+    "Purple",
+    "Red",
+    "Teal",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Red",
+   "image": "images/T025.png"
+  },
+  {
+   "id": "T026",
+   "family": "line",
+   "sub": "end",
+   "diff": "hard",
+   "question": "Which line ends highest at the last point on the right?",
+   "options": [
+    "Green",
+    "Pink",
+    "Purple",
+    "Red"
+   ],
+   "answerType": "label",
+   "answer": "Pink",
+   "image": "images/T026.png"
+  },
+  {
+   "id": "T027",
+   "family": "line",
+   "sub": "peak",
+   "diff": "hard",
+   "question": "At which label does the line reach its highest point?",
+   "options": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov"
+   ],
+   "answerType": "label",
+   "answer": "May",
+   "image": "images/T027.png"
+  },
+  {
+   "id": "T028",
+   "family": "count",
+   "sub": "count",
+   "diff": "hard",
+   "question": "How many teal squares are in the image?",
+   "options": null,
+   "answerType": "number",
+   "answer": "8",
+   "image": "images/T028.png"
+  },
+  {
+   "id": "T029",
+   "family": "spatial",
+   "sub": "extreme",
+   "diff": "hard",
+   "question": "What color is the shape farthest to the left?",
+   "options": [
+    "Blue",
+    "Green",
+    "Orange",
+    "Pink",
+    "Purple",
+    "Red",
+    "Teal",
+    "Yellow"
+   ],
+   "answerType": "label",
+   "answer": "Green",
+   "image": "images/T029.png"
+  },
+  {
+   "id": "T030",
+   "family": "spatial",
+   "sub": "shape_of",
+   "diff": "hard",
+   "question": "What shape is the orange one?",
+   "options": [
+    "circle",
+    "square",
+    "triangle"
+   ],
+   "answerType": "label",
+   "answer": "circle",
+   "image": "images/T030.png"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+id,task_type,difficulty,question,truth,model,answer,correct
+T001,Bar · tallest,easy,Which bar is the tallest?,C,Random guess,A,0
+T002,Bar · shortest,easy,Which bar is the shortest?,Mon,Random guess,Tue,0
+T003,Bar · count above line,easy,How many bars are taller than the dashed line?,1,Random guess,2,0
+T004,Pie · largest slice,easy,Which color is the largest slice?,Purple,Random guess,Pink,0
+T005,Pie · smallest slice,easy,Which color is the smallest slice?,Yellow,Random guess,Red,0
+T006,Line · highest at end,easy,Which line ends highest at the last point on the right?,Teal,Random guess,Teal,1
+T007,Line · peak position,easy,At which label does the line reach its highest point?,May,Random guess,May,1
+T008,Counting shapes,easy,How many red circles are in the image?,1,Random guess,7,0
+T009,Spatial · extreme position,easy,What color is the shape closest to the top of the image?,Yellow,Random guess,Purple,0
+T010,Attribute · shape of a color,easy,What shape is the red one?,triangle,Random guess,triangle,1
+T011,Bar · tallest,medium,Which bar is the tallest?,West,Random guess,Central,0
+T012,Bar · shortest,medium,Which bar is the shortest?,E,Random guess,C,0
+T013,Bar · count above line,medium,How many bars are taller than the dashed line?,3,Random guess,4,0
+T014,Pie · largest slice,medium,Which color is the largest slice?,Red,Random guess,Orange,0
+T015,Pie · smallest slice,medium,Which color is the smallest slice?,Orange,Random guess,Pink,0
+T016,Line · highest at end,medium,Which line ends highest at the last point on the right?,Yellow,Random guess,Orange,0
+T017,Line · peak position,medium,At which label does the line reach its highest point?,Apr,Random guess,Mar,0
+T018,Counting shapes,medium,How many orange triangles are in the image?,6,Random guess,4,0
+T019,Spatial · extreme position,medium,What color is the shape farthest to the right?,Teal,Random guess,Purple,0
+T020,Attribute · shape of a color,medium,What shape is the red one?,circle,Random guess,circle,1
+T021,Bar · tallest,hard,Which bar is the tallest?,H,Random guess,D,0
+T022,Bar · shortest,hard,Which bar is the shortest?,West,Random guess,Central,0
+T023,Bar · count above line,hard,How many bars are taller than the dashed line?,2,Random guess,8,0
+T024,Pie · largest slice,hard,Which color is the largest slice?,Teal,Random guess,Purple,0
+T025,Pie · smallest slice,hard,Which color is the smallest slice?,Red,Random guess,Yellow,0
+T026,Line · highest at end,hard,Which line ends highest at the last point on the right?,Pink,Random guess,Red,0
+T027,Line · peak position,hard,At which label does the line reach its highest point?,May,Random guess,Oct,0
+T028,Counting shapes,hard,How many teal squares are in the image?,8,Random guess,8,1
+T029,Spatial · extreme position,hard,What color is the shape farthest to the left?,Green,Random guess,Teal,0
+T030,Attribute · shape of a color,hard,What shape is the orange one?,circle,Random guess,triangle,0

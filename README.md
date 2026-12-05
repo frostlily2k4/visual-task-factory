@@ -8,7 +8,7 @@ It automatically creates images, generates questions about those images, checks 
 
 ## 🚀 Live Demo
 
-[Open Visual Task Factory](https://claude.ai/artifact/MmwcU46PbN6X3qWZUsU2tv)
+https://frostlily2k4.github.io/visual-task-factory/
 
 ## 🎯 Problem Statement
 
